@@ -10,17 +10,27 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
 
-      - key: DB_URL
+      - key: DATABASE_HOST
         fromDatabase:
           name: medisalud-db
-          property: connectionString
+          property: host
 
-      - key: DB_USERNAME
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: medisalud-db
+          property: port
+
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: medisalud-db
+          property: database
+
+      - key: DATABASE_USER
         fromDatabase:
           name: medisalud-db
           property: user
 
-      - key: DB_PASSWORD
+      - key: DATABASE_PASSWORD
         fromDatabase:
           name: medisalud-db
           property: password
