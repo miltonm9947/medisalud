@@ -1,77 +1,17 @@
 {
   "info": {
-    "_postman_id": "5db2a0f2-3f55-4c6e-a8c7-automateduuid2026",
+    "_postman_id": "8a6ec2ee-1d43-4d84-b7e5-3550ddf1ea67",
     "name": "MediSalud - Pruebas Automatizadas - UUID",
     "description": "Suite automatizada para ejecutar de principio a fin la API de MediSalud. Médico, Paciente y Cita usan UUID. Las variables y fechas se generan automáticamente para permitir ejecutar la colección completa con un solo Run.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33251684"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:8080"
-    },
-    {
-      "key": "medicoId",
-      "value": ""
-    },
-    {
-      "key": "pacienteId",
-      "value": ""
-    },
-    {
-      "key": "citaId",
-      "value": ""
-    },
-    {
-      "key": "fechaCita",
-      "value": "2026-08-08T09:00:00"
-    },
-    {
-      "key": "fechaInvalida",
-      "value": "2026-08-08T09:15:00"
-    },
-    {
-      "key": "fechaSabado",
-      "value": ""
-    },
-    {
-      "key": "fechaDomingo",
-      "value": "2026-08-09T09:00:00"
-    },
-    {
-      "key": "nuevaFechaCita",
-      "value": "2026-08-08T10:00:00"
-    },
-    {
-      "key": "fechaInicio",
-      "value": ""
-    },
-    {
-      "key": "fechaFin",
-      "value": ""
-    },
-    {
-      "key": "fechaInicioDisponibilidad",
-      "value": "2026-08-08",
-      "type": "string"
-    },
-    {
-      "key": "fechaFinDisponibilidad",
-      "value": "2026-08-08",
-      "type": "string"
-    }
-  ],
   "item": [
     {
       "name": "01 - Preparación",
       "item": [
         {
           "name": "Generar fechas de prueba",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/v3/api-docs"
-          },
           "event": [
             {
               "listen": "prerequest",
@@ -124,7 +64,22 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/api-docs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v3",
+                "api-docs"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -133,20 +88,6 @@
       "item": [
         {
           "name": "Registrar médico",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/medicos",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreCompleto\": \"Dra. Automatizada MediSalud\",\n  \"especialidad\": \"Cardiología\",\n  \"telefono\": \"3000000000\",\n  \"email\": \"medico.{{$timestamp}}@medisalud.test\"\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -162,15 +103,34 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Dra. Automatizada MediSalud\",\n  \"especialidad\": \"Cardiología\",\n  \"telefono\": \"3000000000\",\n  \"email\": \"medico.{{$timestamp}}@medisalud.test\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Consultar médico creado",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/medicos/{{medicoId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -183,15 +143,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Listar médicos",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/medicos"
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/{{medicoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "{{medicoId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Listar médicos",
           "event": [
             {
               "listen": "test",
@@ -204,7 +175,22 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -213,20 +199,6 @@
       "item": [
         {
           "name": "Registrar paciente",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/pacientes",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreCompleto\": \"Paciente Automatizado MediSalud\",\n  \"documento\": \"{{$timestamp}}\",\n  \"telefono\": \"3000000001\",\n  \"email\": \"paciente.{{$timestamp}}@medisalud.test\",\n  \"fechaNacimiento\": \"1995-05-20\"\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -242,15 +214,34 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Paciente Automatizado MediSalud\",\n  \"documento\": \"{{$timestamp}}\",\n  \"telefono\": \"3000000001\",\n  \"email\": \"paciente.{{$timestamp}}@medisalud.test\",\n  \"fechaNacimiento\": \"1995-05-20\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Consultar paciente creado",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -263,15 +254,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Listar pacientes",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/pacientes"
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes/{{pacienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes",
+                "{{pacienteId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Listar pacientes",
           "event": [
             {
               "listen": "test",
@@ -284,7 +286,22 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -293,11 +310,6 @@
       "item": [
         {
           "name": "Consultar disponibilidad de lunes a viernes",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/citas/disponibilidad?medicoId={{medicoId}}&fechaInicio={{fechaInicioDisponibilidad}}&fechaFin={{fechaFinDisponibilidad}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -315,15 +327,40 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consultar sábado",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas/disponibilidad?medicoId={{medicoId}}&fechaInicio={{fechaInicioDisponibilidad}}&fechaFin={{fechaFinDisponibilidad}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/disponibilidad?medicoId={{medicoId}}&fechaInicio={{fechaInicioDisponibilidad}}&fechaFin={{fechaFinDisponibilidad}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "disponibilidad"
+              ],
+              "query": [
+                {
+                  "key": "medicoId",
+                  "value": "{{medicoId}}"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "{{fechaInicioDisponibilidad}}"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "{{fechaFinDisponibilidad}}"
+                }
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consultar sábado",
           "event": [
             {
               "listen": "test",
@@ -336,15 +373,40 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consultar domingo",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas/disponibilidad?medicoId={{medicoId}}&fechaInicio={{fechaInicioDisponibilidad}}&fechaFin={{fechaFinDisponibilidad}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/disponibilidad?medicoId={{medicoId}}&fechaInicio={{fechaInicioDisponibilidad}}&fechaFin={{fechaFinDisponibilidad}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "disponibilidad"
+              ],
+              "query": [
+                {
+                  "key": "medicoId",
+                  "value": "{{medicoId}}"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "{{fechaInicioDisponibilidad}}"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "{{fechaFinDisponibilidad}}"
+                }
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consultar domingo",
           "event": [
             {
               "listen": "test",
@@ -357,7 +419,37 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/disponibilidad?medicoId={{medicoId}}&fechaInicio={{fechaInicioDisponibilidad}}&fechaFin={{fechaFinDisponibilidad}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "disponibilidad"
+              ],
+              "query": [
+                {
+                  "key": "medicoId",
+                  "value": "{{medicoId}}"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "{{fechaInicioDisponibilidad}}"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "{{fechaFinDisponibilidad}}"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -366,20 +458,6 @@
       "item": [
         {
           "name": "Reservar cita",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/citas",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaCita}}\"\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -397,15 +475,34 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaCita}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/citas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Consultar cita creada",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/citas/{{citaId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -418,15 +515,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Listar citas",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/{{citaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "{{citaId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Listar citas",
           "event": [
             {
               "listen": "test",
@@ -439,15 +547,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Filtrar por médico UUID",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas?medicoId={{medicoId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Filtrar por médico UUID",
           "event": [
             {
               "listen": "test",
@@ -460,15 +578,31 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Filtrar por paciente UUID",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas?pacienteId={{pacienteId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas?medicoId={{medicoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "medicoId",
+                  "value": "{{medicoId}}"
+                }
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Filtrar por paciente UUID",
           "event": [
             {
               "listen": "test",
@@ -481,15 +615,31 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Filtrar por estado",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas?estado=PROGRAMADA"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas?pacienteId={{pacienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "pacienteId",
+                  "value": "{{pacienteId}}"
+                }
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Filtrar por estado",
           "event": [
             {
               "listen": "test",
@@ -502,15 +652,31 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Filtrar por rango",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas?fechaInicio={{fechaInicio}}&fechaFin={{fechaFin}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas?estado=PROGRAMADA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "PROGRAMADA"
+                }
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Filtrar por rango",
           "event": [
             {
               "listen": "test",
@@ -523,15 +689,35 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Filtrar combinando parámetros",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas?medicoId={{medicoId}}&pacienteId={{pacienteId}}&estado=PROGRAMADA&fechaInicio={{fechaInicio}}&fechaFin={{fechaFin}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/citas?fechaInicio={{fechaInicio}}&fechaFin={{fechaFin}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "{{fechaInicio}}"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "{{fechaFin}}"
+                }
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Filtrar combinando parámetros",
           "event": [
             {
               "listen": "test",
@@ -544,7 +730,44 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas?medicoId={{medicoId}}&pacienteId={{pacienteId}}&estado=PROGRAMADA&fechaInicio={{fechaInicio}}&fechaFin={{fechaFin}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "medicoId",
+                  "value": "{{medicoId}}"
+                },
+                {
+                  "key": "pacienteId",
+                  "value": "{{pacienteId}}"
+                },
+                {
+                  "key": "estado",
+                  "value": "PROGRAMADA"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "{{fechaInicio}}"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "{{fechaFin}}"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -553,20 +776,6 @@
       "item": [
         {
           "name": "Horario ocupado",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/citas",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaCita}}\"\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -579,10 +788,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Franja de 15 minutos",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -591,12 +797,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/citas",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaInvalida}}\"\n}"
+              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaCita}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/citas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Franja de 15 minutos",
           "event": [
             {
               "listen": "test",
@@ -609,10 +828,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Domingo",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -621,12 +837,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/citas",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaDomingo}}\"\n}"
+              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaInvalida}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/citas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Domingo",
           "event": [
             {
               "listen": "test",
@@ -639,24 +868,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Reprogramar cita",
+          ],
           "request": {
-            "method": "PATCH",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/citas/{{citaId}}/reprogramar",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nuevaFechaHora\": \"{{nuevaFechaCita}}\"\n}"
+              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"medicoId\": \"{{medicoId}}\",\n  \"fechaHora\": \"{{fechaDomingo}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/citas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Reprogramar cita",
           "event": [
             {
               "listen": "test",
@@ -669,15 +908,36 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nuevaFechaHora\": \"{{nuevaFechaCita}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/{{citaId}}/reprogramar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "{{citaId}}",
+                "reprogramar"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Cancelar cita",
-          "request": {
-            "method": "PATCH",
-            "header": [],
-            "url": "{{baseUrl}}/api/citas/{{citaId}}/cancelar"
-          },
           "event": [
             {
               "listen": "test",
@@ -690,7 +950,24 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/{{citaId}}/cancelar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "{{citaId}}",
+                "cancelar"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -699,11 +976,6 @@
       "item": [
         {
           "name": "Médico UUID inexistente",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/medicos/00000000-0000-0000-0000-000000000000"
-          },
           "event": [
             {
               "listen": "test",
@@ -716,15 +988,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Paciente UUID inexistente",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/pacientes/00000000-0000-0000-0000-000000000000"
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Paciente UUID inexistente",
           "event": [
             {
               "listen": "test",
@@ -737,15 +1020,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Cita UUID inexistente",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/citas/00000000-0000-0000-0000-000000000000"
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes/00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Cita UUID inexistente",
           "event": [
             {
               "listen": "test",
@@ -758,15 +1052,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Médico con ID numérico inválido",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/medicos/1"
-          },
           "event": [
             {
               "listen": "test",
@@ -779,15 +1084,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "1"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Paciente con ID numérico inválido",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/pacientes/1"
-          },
           "event": [
             {
               "listen": "test",
@@ -800,15 +1116,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes",
+                "1"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Cita con ID numérico inválido",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/citas/1"
-          },
           "event": [
             {
               "listen": "test",
@@ -821,7 +1148,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "1"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -830,11 +1173,6 @@
       "item": [
         {
           "name": "OpenAPI JSON",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/v3/api-docs"
-          },
           "event": [
             {
               "listen": "test",
@@ -847,15 +1185,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Swagger UI",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/swagger-ui.html"
+            "url": {
+              "raw": "{{baseUrl}}/v3/api-docs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v3",
+                "api-docs"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Swagger UI",
           "event": [
             {
               "listen": "test",
@@ -866,9 +1214,101 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger-ui.html",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger-ui.html"
+              ]
+            }
+          },
+          "response": []
         }
       ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "medicoId",
+      "value": ""
+    },
+    {
+      "key": "pacienteId",
+      "value": ""
+    },
+    {
+      "key": "citaId",
+      "value": ""
+    },
+    {
+      "key": "fechaCita",
+      "value": "2026-08-08T09:00:00"
+    },
+    {
+      "key": "fechaInvalida",
+      "value": "2026-08-08T09:15:00"
+    },
+    {
+      "key": "fechaSabado",
+      "value": ""
+    },
+    {
+      "key": "fechaDomingo",
+      "value": "2026-08-09T09:00:00"
+    },
+    {
+      "key": "nuevaFechaCita",
+      "value": "2026-08-08T10:00:00"
+    },
+    {
+      "key": "fechaInicio",
+      "value": ""
+    },
+    {
+      "key": "fechaFin",
+      "value": ""
+    },
+    {
+      "key": "fechaInicioDisponibilidad",
+      "value": "2026-08-08"
+    },
+    {
+      "key": "fechaFinDisponibilidad",
+      "value": "2026-08-08"
     }
   ]
 }

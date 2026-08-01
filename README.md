@@ -290,3 +290,23 @@ http://localhost:8080/swagger-ui/index.html
 docker build -t medisalud-api .
 docker run --rm -p 8080:8080 medisalud-api
 ```
+
+## 🚀 Despliegue en la nube
+
+### Backend - Render
+
+- **API:** https://medisalud-api-pxef.onrender.com
+- **Swagger:** https://medisalud-api-pxef.onrender.com/swagger-ui/index.html
+
+### Base de datos
+
+- PostgreSQL desplegado en Render.
+- Las credenciales se gestionan mediante variables de entorno.
+
+
+## 🚀 Demo
+
+| Recurso | URL |
+|---|---|
+| 🌐 API | https://medisalud-api-pxef.onrender.com |
+| 📚 Swagger | https://medisalud-api-pxef.onrender.com/swagger-ui/index.html |
